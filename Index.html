@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Will you be my Valentine?</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    width: 360px;
+    position: relative;
+  }
+
+  h2 {
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 120px;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yesBtn {
+    background: #ff4d79;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ddd;
+    position: absolute;
+    left: 180px;
+  }
+
+  .gif {
+    display: none;
+  }
+
+  .gif img {
+    width: 100%;
+    border-radius: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h2>💖 Will you be my Valentine? 💖</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div class="gif" id="gif">
+    <h2>HURRAYYYYY!! 🎉🥰</h2>
+    <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" />
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const gif = document.getElementById("gif");
+  const card = document.getElementById("card");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200;
+    const y = Math.random() * 80;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    // Increase YES size gradually
+    let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (currentSize + 2) + "px";
+    yesBtn.style.padding = "14px 34px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = "";
+    gif.style.display = "block";
+    card.appendChild(gif);
+  });
+</script>
+
+</body>
+</html>
